@@ -1,6 +1,5 @@
 :root {
   --night: #233e53;
-  --blue: #4d7491;
   --gold: #f6c76c;
   --cream: #fff0d2;
   --red: #721d19;
@@ -26,21 +25,11 @@ button:focus-visible { outline-color: var(--gold); }
 }
 
 .book-cover {
-  width: min(100%, calc((100svh - 6.5rem) * .745));
-  aspect-ratio: 1359 / 1824;
-  display: grid;
-  align-content: space-evenly;
-  text-align: center;
-  padding: clamp(.85rem, 4vw, 1.5rem);
-  color: var(--cream);
-  background: var(--blue);
-  border: 4px double var(--gold);
+  width: min(100%, max(10rem, calc((100svh - 6.5rem) * .745)));
+  margin: 0;
 }
+.book-cover img { display: block; width: 100%; height: auto; }
 
-.cover-kicker { font-weight: bold; margin: 0; font-size: clamp(1.05rem, 4.5vw, 1.5rem); }
-.cover-art { width: 100%; height: auto; display: block; }
-.book-cover h1 { font-size: clamp(1.65rem, 7vw, 2.45rem); line-height: 1.08; margin: 0; }
-.book-cover h1 span { display: block; color: var(--gold); margin-top: .35rem; }
 .action, .book-pagination button, .chapter-tab {
   min-height: 2.75rem;
   padding: .5rem .85rem;
