@@ -56,7 +56,8 @@ const CHAPTERS = {
       'At the top, a magical holiday celebration awaits, filled with lights, music, laughter, and LEGO holiday spirit.'
     ],
 
-    brief: 'With only 10 elements from the stock (NO REDBRICK ELEMENTS) build your own characters who will join us on this magical trip!'
+    brief: 'With only 10 elements from the stock (NO REDBRICK ELEMENTS) build your own characters who will join us on this magical trip!',
+    briefNote: '(Put your build on the physical model in reception and receive a sticker!)'
   },
 
   2: {
@@ -163,6 +164,7 @@ function showPage(number, { sound = true } = {}) {
       if (chapter.brief) {
         const challenge = makeElement('section', 'build-challenge');
         challenge.append(makeElement('h3', '', 'Build challenge'), makeElement('p', '', chapter.brief));
+        if (chapter.briefNote) challenge.append(makeElement('p', '', chapter.briefNote));
         pageContent.append(challenge);
       }
     } else {
