@@ -92,6 +92,27 @@ button:focus-visible { outline-color: var(--gold); }
 .build-challenge h3 { color: var(--red); }
 .build-challenge p { margin-top: .35rem; }
 .lock-seal { font-weight: bold; color: var(--red); }
+#musicButton,
+.world-heading,
+.build-challenge h3 {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+}
+#musicButton::before,
+.world-heading::before,
+.build-challenge h3::before {
+  content: "";
+  flex: 0 0 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: var(--ornament) center / contain no-repeat;
+  mask: var(--ornament) center / contain no-repeat;
+}
+#musicButton { --ornament: url("assets/storybook/bell.svg"); }
+.world-heading { --ornament: url("assets/storybook/snowflake.svg"); }
+.build-challenge h3 { --ornament: url("assets/storybook/candy-cane.svg"); }
+
 .book-pagination { display: flex; justify-content: center; align-items: center; gap: .85rem; margin: .85rem 0 0; color: var(--cream); }
 .book-pagination button { width: 2.75rem; padding: 0 0 .2rem; font-size: 1.65rem; line-height: 1; }
 .book-pagination button:disabled { background: #344d61; border-color: #83919b; cursor: default; }
