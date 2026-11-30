@@ -95,7 +95,6 @@ const pageContent = document.getElementById('pageContent');
 const previousPage = document.getElementById('previousPage');
 const nextPage = document.getElementById('nextPage');
 const pageNumber = document.getElementById('pageNumber');
-const compactBook = matchMedia('(max-width: 700px)');
 const chapterButtons = document.querySelectorAll('[data-chapter]');
 const roman = ['I', 'II', 'III'];
 const lastPage = roman.length + 1;
@@ -122,7 +121,7 @@ for (const button of chapterButtons) {
 }
 
 function updateWorldVisibility() {
-  worldPage.hidden = compactBook.matches && currentPage !== 1;
+  worldPage.hidden = currentPage !== 1;
   if (worldPage.hidden) silenceTrainAudio();
 }
 
@@ -187,7 +186,8 @@ function showPage(number, { sound = true } = {}) {
   }
   updateWorldVisibility();
 
-  heading.focus();
+  storybook.scrollIntoView({ block: 'start' });
+  heading.focus({ preventScroll: true });
 }
 
 function openBook() {
@@ -212,7 +212,6 @@ closeBook.addEventListener('click', shutBook);
 previousPage.addEventListener('click', () => showPage(currentPage - 1));
 nextPage.addEventListener('click', () => showPage(currentPage + 1));
 trainHotspot.addEventListener('click', () => showPage(2));
-compactBook.addEventListener('change', updateWorldVisibility);
 
 storybook.addEventListener('keydown', event => {
   if (event.key === 'Escape') {

@@ -10,7 +10,6 @@ button:focus-visible { outline: 3px solid; outline-offset: 3px; }
   overflow: hidden;
   border: 3px solid #caddce;
   border-radius: 1.125rem;
-  box-shadow: 0 5px 0 #071e1a, 0 1rem 3.5rem #041a1773;
 }
 
 .mountain-scene {
@@ -63,7 +62,6 @@ button:focus-visible { outline: 3px solid; outline-offset: 3px; }
   width: 100%;
   height: auto;
   opacity: .89;
-  filter: drop-shadow(0 .08rem .15rem rgba(15, 31, 46, .24));
   animation: santa-gentle-bob 3.4s ease-in-out infinite alternate;
 }
 

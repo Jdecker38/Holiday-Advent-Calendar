@@ -3,33 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#a9dcf1" />
+  <meta name="theme-color" content="#233e53" />
   <meta name="description" content="Holiday Advent Calendar 2026 — Three chapters, one magical holiday journey to Mount Julefest." />
   <title>Advent Calendar 2026 · The Holiday Express</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/JulefestMountainScene.webp" as="image" />
-  <link rel="stylesheet" href="styles.css?v=winter-adventure-1" />
-  <link rel="stylesheet" href="storybook.css?v=winter-adventure-1" />
-  <script src="script.js?v=winter-adventure-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=portrait-book-1" />
+  <link rel="stylesheet" href="storybook.css?v=portrait-book-1" />
+  <script src="script.js?v=portrait-book-1" defer></script>
 </head>
 <body>
   <main class="experience" aria-label="Holiday Advent Calendar 2026">
     <section class="cover-stage" id="coverStage" aria-labelledby="welcomeTitle">
-      <div class="welcome-copy">
-        <p class="event-label">Holiday Advent Calendar · 2026</p>
-        <h1 id="welcomeTitle">The Holiday<br>Express</h1>
-        <p class="opening-line">Three chapters. One magical journey to Mount Julefest.</p>
-        <button type="button" class="action" id="beginAdventure">Begin the adventure</button>
+      <div class="book-cover">
+        <p class="cover-kicker">Your adventure awaits!</p>
+        <img class="cover-art" src="assets/Chapter1Conductor.jpg" alt="The LEGO Holiday Express locomotive" width="1000" height="470" fetchpriority="high">
+        <h1 id="welcomeTitle">Holiday Advent<br>Calendar <span>2026</span></h1>
       </div>
-      <div class="welcome-art" aria-hidden="true">
-        <img class="welcome-mountain" src="assets/JulefestMountainScene.webp" alt="" width="1080" height="1920">
-        <img class="welcome-train" src="assets/JulefestIllustratorStory.png" alt="" width="1000" height="470">
-      </div>
+      <button type="button" class="action" id="beginAdventure">Open the book</button>
     </section>
 
-    <section class="storybook" id="storybook" aria-label="Holiday Express adventure" hidden>
+    <section class="storybook" id="storybook" aria-label="Holiday Express storybook" hidden>
       <div class="book-toolbar">
-        <button type="button" class="action toolbar-button" id="closeBook">Start screen</button>
+        <button type="button" class="action toolbar-button" id="closeBook">Cover</button>
         <button type="button" class="action toolbar-button" id="musicButton" aria-label="Sound effects and music" aria-pressed="false"><span class="music-label">Sound off</span></button>
       </div>
       <nav class="bookmarks" aria-label="Chapters">
@@ -37,7 +33,7 @@
         <button type="button" class="chapter-tab" data-chapter="2">Chapter II</button>
         <button type="button" class="chapter-tab" data-chapter="3">Chapter III</button>
       </nav>
-      <div class="book-spread" id="bookSpread">
+      <div class="book-pages" id="bookSpread">
         <section class="reading-page" aria-labelledby="pageHeading">
           <div class="page-content" id="pageContent"></div>
         </section>
@@ -59,7 +55,7 @@
           </div>
         </section>
       </div>
-      <nav class="book-pagination" aria-label="Adventure pages">
+      <nav class="book-pagination" aria-label="Storybook pages">
         <button type="button" id="previousPage" aria-label="Previous page">‹</button>
         <span id="pageNumber" aria-live="polite"></span>
         <button type="button" id="nextPage" aria-label="Next page">›</button>
