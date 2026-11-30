@@ -86,7 +86,6 @@ function makeElement(tag, className, text) {
 }
 
 const coverStage = document.getElementById('coverStage');
-const bookCover = document.getElementById('bookCover');
 const beginAdventure = document.getElementById('beginAdventure');
 const storybook = document.getElementById('storybook');
 const closeBook = document.getElementById('closeBook');
@@ -95,15 +94,12 @@ const worldPage = document.getElementById('worldPage');
 const pageContent = document.getElementById('pageContent');
 const previousPage = document.getElementById('previousPage');
 const nextPage = document.getElementById('nextPage');
-const cornerPrevious = document.getElementById('cornerPrevious');
-const cornerNext = document.getElementById('cornerNext');
 const pageNumber = document.getElementById('pageNumber');
 const compactBook = matchMedia('(max-width: 700px)');
 const chapterButtons = document.querySelectorAll('[data-chapter]');
 const roman = ['I', 'II', 'III'];
 const lastPage = roman.length + 1;
 let currentPage = 0;
-let returnToCover = beginAdventure;
 let touchStart = null;
 const soundPreference = 'holiday-advent-sound';
 
@@ -122,9 +118,7 @@ for (const button of chapterButtons) {
   const label = `Chapter ${roman[number - 1]}`;
   button.setAttribute('aria-label', chapter.unlocked ? label : `${label}, ${chapter.unlockMessage}`);
   button.addEventListener('click', () => showPage(number + 1));
-  if (button.classList.contains('chapter-plaque')) {
-    button.lastChild.textContent = roman[number - 1];
-  }
+
 }
 
 function updateWorldVisibility() {
@@ -132,22 +126,9 @@ function updateWorldVisibility() {
   if (worldPage.hidden) silenceTrainAudio();
 }
 
-function showPage(number, { focus = true, animate = true } = {}) {
-  if (number < 0 || number > lastPage) return;
-
-  if (animate && number !== currentPage) {
-    playPageSound();
-    if (!motionReduced.matches && typeof Element.prototype.animate === 'function') {
-      const leaf = bookSpread.querySelector('.turning-leaf');
-      leaf.getAnimations().forEach(animation => animation.cancel());
-      const direction = number > currentPage ? -1 : 1;
-      leaf.animate([
-        { transform: 'rotateY(0deg)', opacity: .96 },
-        { opacity: .85, offset: .65 },
-        { transform: `rotateY(${direction * 165}deg)`, opacity: 0 }
-      ], { duration: 630, easing: 'ease-in-out' });
-    }
-  }
+function showPage(number, { sound = true } = {}) {
+  if (number < 1 || number > lastPage) return;
+  if (sound && number !== currentPage) playPageSound();
 
   currentPage = number;
   pageContent.replaceChildren();
@@ -156,24 +137,13 @@ function showPage(number, { focus = true, animate = true } = {}) {
   heading.id = 'pageHeading';
   heading.tabIndex = -1;
 
-  if (number === 0) {
-    heading.textContent = 'The Holiday Express';
-    pageContent.append(heading,
-      makeElement('p', 'opening-line', 'Three weeks. Three chapters. One magical journey to the top of Mount Julefest.'));
-    const explore = makeElement('button', 'plaque', 'Explore Mount Julefest');
-    explore.type = 'button';
-    explore.addEventListener('click', () => showPage(1));
-    pageContent.append(explore);
-  } else if (number === 1) {
+  if (number === 1) {
     heading.textContent = 'All aboard!';
-    pageContent.append(heading);
-    const board = makeElement('button', 'plaque', 'Board the Holiday Express');
+    pageContent.append(heading, makeElement('p', 'opening-line', 'Your journey starts here. Board the Holiday Express for your first building challenge.'));
+    const board = makeElement('button', 'action', 'Start Chapter I');
     board.type = 'button';
     board.addEventListener('click', () => showPage(2));
     pageContent.append(board);
-    worldPage.classList.remove('world-assembling');
-    void worldPage.offsetWidth;
-    worldPage.classList.add('world-assembling');
   } else {
     heading.textContent = chapter.guideTitle ?? `Chapter ${roman[number - 2]}`;
     if (chapter.guideTitle) {
@@ -205,9 +175,9 @@ function showPage(number, { focus = true, animate = true } = {}) {
     }
   }
 
-  previousPage.disabled = cornerPrevious.disabled = number === 0;
-  nextPage.disabled = cornerNext.disabled = number === lastPage;
-  pageNumber.textContent = `${number + 1} / ${lastPage + 1}`;
+  previousPage.disabled = number === 1;
+  nextPage.disabled = number === lastPage;
+  pageNumber.textContent = `${number} / ${lastPage}`;
   for (const button of chapterButtons) {
     if (Number(button.dataset.chapter) === number - 1) {
       button.setAttribute('aria-current', 'page');
@@ -217,30 +187,16 @@ function showPage(number, { focus = true, animate = true } = {}) {
   }
   updateWorldVisibility();
 
-  if (focus) {
-    const target = number === 1 && compactBook.matches
-      ? worldPage.querySelector('h2') : heading;
-    target.tabIndex = -1;
-    target.focus();
-  }
+  heading.focus();
 }
 
-function openBook(event) {
-  if (coverStage.classList.contains('opening')) return;
-  returnToCover = event.currentTarget;
-  coverStage.classList.add('opening');
-  coverStage.inert = true;
+function openBook() {
+  coverStage.hidden = true;
+  storybook.hidden = false;
   if (!soundEnabled && wantsSound()) toggleSound(false);
-  playPageSound();
-  const finishOpening = () => {
-    coverStage.hidden = true;
-    storybook.hidden = false;
-    showPage(0, { animate: false });
-    lastTimestamp = 0;
-    animationId = requestAnimationFrame(frame);
-  };
-  if (motionReduced.matches) finishOpening();
-  else setTimeout(finishOpening, 1050);
+  showPage(1, { sound: false });
+  lastTimestamp = 0;
+  animationId = requestAnimationFrame(frame);
 }
 
 function shutBook() {
@@ -248,18 +204,13 @@ function shutBook() {
   cancelAnimationFrame(animationId);
   silenceTrainAudio();
   coverStage.hidden = false;
-  coverStage.inert = false;
-  coverStage.classList.remove('opening');
-  returnToCover.focus();
+  beginAdventure.focus();
 }
 
-bookCover.addEventListener('click', openBook);
 beginAdventure.addEventListener('click', openBook);
 closeBook.addEventListener('click', shutBook);
 previousPage.addEventListener('click', () => showPage(currentPage - 1));
 nextPage.addEventListener('click', () => showPage(currentPage + 1));
-cornerPrevious.addEventListener('click', () => showPage(currentPage - 1));
-cornerNext.addEventListener('click', () => showPage(currentPage + 1));
 trainHotspot.addEventListener('click', () => showPage(2));
 compactBook.addEventListener('change', updateWorldVisibility);
 

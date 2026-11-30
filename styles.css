@@ -133,19 +133,6 @@ button:focus-visible { outline: 3px solid; outline-offset: 3px; }
 }
 
 
-.chapter-plaque {
-  position: absolute;
-  z-index: 10;
-  left: 50%;
-  translate: -50% 0;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-.week-one { top: 71.5%; translate: -50% -100%; }
-.week-two { top: 52%; }
-.week-three { top: 35.5%; }
-
 @media (prefers-reduced-motion: reduce) {
   .aurora-glow, .star-glow, .santa-flight, .santa-render { animation: none; }
   .santa-flight { display: none; }
