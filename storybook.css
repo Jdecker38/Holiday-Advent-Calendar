@@ -120,21 +120,19 @@ button:focus-visible { outline-color: var(--gold); }
 .build-challenge h3 {
   display: flex;
   align-items: center;
-  gap: .4em;
+  gap: .25em;
 }
 #musicButton::before,
 .world-heading::before,
 .build-challenge h3::before {
   content: "";
-  flex: 0 0 1em;
-  height: 1em;
-  background: currentColor;
-  -webkit-mask: var(--ornament) center / contain no-repeat;
-  mask: var(--ornament) center / contain no-repeat;
+  flex: 0 0 1.3em;
+  height: 1.3em;
+  background: var(--ornament) center / contain no-repeat;
 }
-#musicButton { --ornament: url("assets/storybook/bell.svg"); }
-.world-heading { --ornament: url("assets/storybook/snowflake.svg"); }
-.build-challenge h3 { --ornament: url("assets/storybook/candy-cane.svg"); }
+#musicButton { --ornament: url("assets/storybook/bell-animated.svg"); }
+.world-heading { --ornament: url("assets/storybook/snowflake-animated.svg"); }
+.build-challenge h3 { --ornament: url("assets/storybook/gingerbread-man-animated.svg"); }
 
 .book-pagination { display: flex; justify-content: center; align-items: center; gap: .85rem; margin: .85rem 0 0; color: var(--cream); }
 .book-pagination button { width: 2.75rem; padding: 0 0 .2rem; font-size: 1.65rem; line-height: 1; }
