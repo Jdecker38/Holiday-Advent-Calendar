@@ -102,10 +102,13 @@ button:focus-visible { outline-color: var(--gold); }
   pointer-events: none;
   background:
     linear-gradient(to right, var(--cream), transparent 12% 88%, var(--cream)),
-    linear-gradient(to bottom, var(--cream), transparent 5% 95%, var(--cream));
+    linear-gradient(to bottom, var(--cream), transparent 5% 98%, var(--cream));
 }
 /* Trim the empty sky and snow bands while keeping the illustration's proportions. */
-.world-page .mountain-scene { aspect-ratio: 27 / 40; background: #badbea; }
+.world-page .mountain-scene {
+  aspect-ratio: 27 / 40;
+  background: linear-gradient(#badbea 84%, #eff8fc 94%);
+}
 .world-page .scene-art { top: -6%; height: 120%; }
 .world-page .star-glow { top: -1.06%; height: 15%; }
 .world-page .santa-flight { top: 8.4%; }

@@ -482,7 +482,7 @@ const ORIGINAL_TWO_CAR_WIDTH =
 const TRAIN_SCREEN_WIDTH = 1.15;
 
 // Change this to adjust train height.
-const TRAIN_BASELINE = 0.905;
+const TRAIN_BASELINE = 0.963;
 
 // The full train takes 22s to cross from right edge to left.
 // AFTER it has cleared the left edge, hold it out of view for 18s.
