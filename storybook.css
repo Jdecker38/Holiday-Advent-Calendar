@@ -63,13 +63,27 @@ button:focus-visible { outline-color: var(--gold); }
 .page-heading { color: var(--red); font-size: clamp(1.9rem, 7vw, 2.65rem); line-height: 1.04; margin: 0; }
 .page-heading:focus { outline: none; }
 .opening-line, .story-paragraph, .build-challenge p { font-size: 1.08rem; line-height: 1.55; }
-.world-page { padding-top: 0; }
-.world-heading { font-size: 1.15rem; margin: 0 0 .5rem; color: var(--red); }
+.world-page { padding: 0 .3rem .6rem; }
+.world-heading {
+  font-size: 1.15rem;
+  margin: 0 0 .5rem;
+  padding-inline: .75rem;
+  color: var(--red);
+}
 .world-page .scene-card {
-  width: min(100%, 15rem);
-  margin-inline: auto;
-  border: 1px solid #b98f54;
-  border-radius: .25rem;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+}
+.world-page .scene-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--cream), transparent 12% 88%, var(--cream)),
+    linear-gradient(to bottom, var(--cream), transparent 5% 95%, var(--cream));
 }
 .world-page .mountain-scene { background: #badbea; }
 .page-illustration { display: block; width: 100%; height: auto; margin-top: 1rem; }
