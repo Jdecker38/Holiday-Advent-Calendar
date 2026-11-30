@@ -30,7 +30,7 @@ button:focus-visible { outline-color: var(--gold); }
 }
 .book-cover img { display: block; width: 100%; height: auto; }
 
-.action, .book-pagination button, .chapter-tab {
+.action, .book-pagination button {
   min-height: 2.75rem;
   padding: .5rem .85rem;
   border: 1px solid var(--gold);
@@ -42,15 +42,26 @@ button:focus-visible { outline-color: var(--gold); }
 .action:hover, .book-pagination button:not(:disabled):hover { background: #8d2924; }
 .book-toolbar { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .85rem; }
 .toolbar-button { background: var(--night); }
-.bookmarks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
-.chapter-tab {
-  padding-inline: .2rem;
-  font-size: .9rem;
-  border-bottom: 0;
-  border-radius: .3rem .3rem 0 0;
+.chapter-picker { position: relative; min-width: 0; }
+.chapter-picker::after {
+  content: "";
+  position: absolute;
+  right: .65rem;
+  top: 50%;
+  width: .38rem;
+  height: .38rem;
+  border: solid var(--cream);
+  border-width: 0 1px 1px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
 }
-.chapter-tab[data-state="locked"] { color: var(--cream); background: #344d61; border-color: #83919b; }
-.chapter-tab[aria-current="page"] { color: var(--red); background: var(--cream); border-color: var(--gold); }
+.chapter-picker select {
+  appearance: none;
+  width: 100%;
+  padding: .5rem 1.45rem .5rem .55rem;
+  font: inherit;
+  font-size: .9rem;
+}
 
 .book-pages {
   background: var(--cream);
@@ -61,8 +72,16 @@ button:focus-visible { outline-color: var(--gold); }
 .reading-page, .world-page { padding: clamp(.95rem, 4vw, 1.4rem); }
 .chapter-kicker { font-weight: bold; color: var(--red); margin: 0 0 .4rem; }
 .page-heading { color: var(--red); font-size: clamp(1.9rem, 7vw, 2.65rem); line-height: 1.04; margin: 0; }
+.page-content:has(.map-intro) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.map-intro { font-size: 1.65rem; }
 .page-heading:focus { outline: none; }
-.opening-line, .story-paragraph, .build-challenge p { font-size: 1.08rem; line-height: 1.55; }
+.story-paragraph, .build-challenge p { font-size: 1.08rem; line-height: 1.55; }
 .world-page { padding: 0 .3rem .6rem; }
 .world-heading {
   font-size: 1.15rem;
@@ -85,7 +104,11 @@ button:focus-visible { outline-color: var(--gold); }
     linear-gradient(to right, var(--cream), transparent 12% 88%, var(--cream)),
     linear-gradient(to bottom, var(--cream), transparent 5% 95%, var(--cream));
 }
-.world-page .mountain-scene { background: #badbea; }
+/* Trim the empty sky and snow bands while keeping the illustration's proportions. */
+.world-page .mountain-scene { aspect-ratio: 27 / 40; background: #badbea; }
+.world-page .scene-art { top: -6%; height: 120%; }
+.world-page .star-glow { top: -1.06%; height: 15%; }
+.world-page .santa-flight { top: 8.4%; }
 .page-illustration { display: block; width: 100%; height: auto; margin-top: 1rem; }
 .build-challenge { padding: .85rem; border: 1px solid #b98f54; }
 .build-challenge h3, .build-challenge p { margin: 0; }

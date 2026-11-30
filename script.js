@@ -95,7 +95,7 @@ const pageContent = document.getElementById('pageContent');
 const previousPage = document.getElementById('previousPage');
 const nextPage = document.getElementById('nextPage');
 const pageNumber = document.getElementById('pageNumber');
-const chapterButtons = document.querySelectorAll('[data-chapter]');
+const chapterSelect = document.getElementById('chapterSelect');
 const roman = ['I', 'II', 'III'];
 const lastPage = roman.length + 1;
 let currentPage = 0;
@@ -110,14 +110,11 @@ function wantsSound() {
   }
 }
 
-for (const button of chapterButtons) {
-  const number = Number(button.dataset.chapter);
-  const chapter = CHAPTERS[number];
-  button.dataset.state = chapter.unlocked ? 'available' : 'locked';
-  const label = `Chapter ${roman[number - 1]}`;
-  button.setAttribute('aria-label', chapter.unlocked ? label : `${label}, ${chapter.unlockMessage}`);
-  button.addEventListener('click', () => showPage(number + 1));
-
+chapterSelect.append(new Option('Mount Julefest', '1'));
+for (const [number, label] of roman.entries()) {
+  const chapter = CHAPTERS[number + 1];
+  const status = chapter.unlocked ? '' : ' · Locked';
+  chapterSelect.append(new Option(`Chapter ${label}${status}`, String(number + 2)));
 }
 
 function updateWorldVisibility() {
@@ -132,13 +129,13 @@ function showPage(number, { sound = true } = {}) {
   currentPage = number;
   pageContent.replaceChildren();
   const chapter = CHAPTERS[number - 1];
-  const heading = makeElement('h2', 'page-heading');
+  const heading = makeElement('h2', number === 1 ? 'page-heading map-intro' : 'page-heading');
   heading.id = 'pageHeading';
   heading.tabIndex = -1;
 
   if (number === 1) {
     heading.textContent = 'All aboard!';
-    pageContent.append(heading, makeElement('p', 'opening-line', 'Your journey starts here. Board the Holiday Express for your first building challenge.'));
+    pageContent.append(heading);
     const board = makeElement('button', 'action', 'Start Chapter I');
     board.type = 'button';
     board.addEventListener('click', () => showPage(2));
@@ -177,13 +174,7 @@ function showPage(number, { sound = true } = {}) {
   previousPage.disabled = number === 1;
   nextPage.disabled = number === lastPage;
   pageNumber.textContent = `${number} / ${lastPage}`;
-  for (const button of chapterButtons) {
-    if (Number(button.dataset.chapter) === number - 1) {
-      button.setAttribute('aria-current', 'page');
-    } else {
-      button.removeAttribute('aria-current');
-    }
-  }
+  chapterSelect.value = String(number);
   updateWorldVisibility();
 
   storybook.scrollIntoView({ block: 'start' });
@@ -212,8 +203,10 @@ closeBook.addEventListener('click', shutBook);
 previousPage.addEventListener('click', () => showPage(currentPage - 1));
 nextPage.addEventListener('click', () => showPage(currentPage + 1));
 trainHotspot.addEventListener('click', () => showPage(2));
+chapterSelect.addEventListener('change', () => showPage(Number(chapterSelect.value)));
 
 storybook.addEventListener('keydown', event => {
+  if (event.target === chapterSelect) return;
   if (event.key === 'Escape') {
     shutBook();
     return;

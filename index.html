@@ -8,8 +8,8 @@
   <title>Advent Calendar 2026 · The Holiday Express</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css?v=portrait-book-1" />
-  <link rel="stylesheet" href="storybook.css?v=storybook-ornaments-1" />
-  <script src="script.js?v=portrait-book-1" defer></script>
+  <link rel="stylesheet" href="storybook.css?v=compact-map-1" />
+  <script src="script.js?v=compact-map-1" defer></script>
 </head>
 <body>
   <main class="experience" aria-label="Holiday Advent Calendar 2026">
@@ -23,13 +23,11 @@
     <section class="storybook" id="storybook" aria-label="Holiday Express storybook" hidden>
       <div class="book-toolbar">
         <button type="button" class="action toolbar-button" id="closeBook">Cover</button>
+        <div class="chapter-picker">
+          <select class="action toolbar-button" id="chapterSelect" aria-label="Chapters"></select>
+        </div>
         <button type="button" class="action toolbar-button" id="musicButton" aria-label="Sound effects and music" aria-pressed="false"><span class="music-label">Sound off</span></button>
       </div>
-      <nav class="bookmarks" aria-label="Chapters">
-        <button type="button" class="chapter-tab" data-chapter="1">Chapter I</button>
-        <button type="button" class="chapter-tab" data-chapter="2">Chapter II</button>
-        <button type="button" class="chapter-tab" data-chapter="3">Chapter III</button>
-      </nav>
       <div class="book-pages" id="bookSpread">
         <section class="reading-page" aria-labelledby="pageHeading">
           <div class="page-content" id="pageContent"></div>
