@@ -57,7 +57,6 @@ const CHAPTERS = {
     ],
 
     brief: 'With only 10 elements from the stock (NO REDBRICK ELEMENTS) build your own characters who will join us on this magical trip!',
-    briefNote: '(Put your build on the physical model in reception and receive a sticker!)'
   },
 
   2: {
