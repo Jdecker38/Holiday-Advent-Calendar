@@ -150,9 +150,9 @@ function showPage(number, { sound = true } = {}) {
   if (number === 1) {
     heading.textContent = 'All aboard!';
     pageContent.append(heading);
-    const board = makeElement('button', 'action', 'Start Chapter I');
+    const board = makeElement('button', 'action', 'Chapter 2 is out!');
     board.type = 'button';
-    board.addEventListener('click', () => showPage(2));
+    board.addEventListener('click', () => showPage(3));
     pageContent.append(board);
   } else {
     heading.textContent = chapter.guideTitle ?? `Chapter ${roman[number - 2]}`;
