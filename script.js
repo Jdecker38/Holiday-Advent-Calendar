@@ -60,9 +60,21 @@ const CHAPTERS = {
   },
 
   2: {
-    unlocked: false,
+    unlocked: true,
     title: 'Chapter 2',
-    unlockMessage: 'Unlocks Week 2'
+    guideTitle: 'The Missing Candy Fuel',
+
+    story: [
+      'The Holiday Express climbs through the snowy winter landscape. Inside, laughter fills the carriages as everyone sips hot chocolate and listens to festive music.',
+
+      'But then… OH NO! The train slows to a stop. What happened?',
+
+      'Everyone heads to the back of the train to investigate. There they find a sleepy elf with a full belly and candy crumbs around his mouth.',
+
+      'The elf has eaten the candy fuel meant for the train! How will you get to the tree festival now?'
+    ],
+
+    brief: 'Using only 10 elements from the stock (NO REDBRICK ELEMENTS), build a way to reach the top of the mountain!',
   },
 
   3: {
