@@ -63,6 +63,8 @@ const CHAPTERS = {
     unlocked: true,
     title: 'Chapter 2',
     guideTitle: 'The Missing Candy Fuel',
+    image: 'ICONS 2027 Elf Shopping Street 11411_2026-11-18T13-27-08.png',
+    imageDescription: 'A smiling LEGO elf in a green hat and striped shirt',
 
     story: [
       'The Holiday Express climbs through the snowy winter landscape. Inside, laughter fills the carriages as everyone sips hot chocolate and listens to festive music.',
